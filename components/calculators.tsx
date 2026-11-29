@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, Clock3, Coins, RotateCcw } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import {
   bounded, calculateRevenue, calculateTime, number, revenueFields, shekels, timeFields,
 } from "../lib/calculators";
@@ -29,15 +29,23 @@ function useCalculator<K extends string>(fields: readonly (Field & { key: K })[]
 
 function NumberField({ field, raw, set }: { field: Field; raw: string; set: (value: string) => void }) {
   const id = "calc-" + field.key;
+  const value = bounded(Number(raw), field.max);
+  const slider = field.max === 100 || field.key === "hours";
   return (
     <div className="number-field">
-      <label htmlFor={id}>{field.label}</label>
-      <input type="number" dir="ltr" id={id} min={0} max={field.max} step={field.step} value={raw}
+      <div className="number-line">
+        <label htmlFor={id}>{field.label}</label>
+        <input type="number" dir="ltr" id={id} min={0} max={field.max} step={field.step} value={raw}
         onChange={(event) => set(event.target.value)}
         onBlur={(event) => {
           const value = bounded(event.target.valueAsNumber, field.max);
           set(String(Math.round(value / field.step) * field.step));
         }} />
+      </div>
+      {slider && <input type="range" className="dial-input" dir="rtl" aria-label={"מחוון: " + field.label}
+        min={0} max={field.max} step={field.step} value={value}
+        style={{ "--dial": (value / field.max * 100) + "%" } as React.CSSProperties}
+        onChange={(event) => set(event.target.value)} />}
     </div>
   );
 }
@@ -64,9 +72,9 @@ export function TimeCalculator() {
   const annual = shekels.format(result.yearlyValue);
   const savedPercent = result.monthlyHours > 0 ? calc.values.efficiency : 0;
   return (
-    <section id="time" className="calculator" aria-labelledby="time-title">
+    <section id="time" className="calculator calculator-time" aria-labelledby="time-title">
       <div className="calc-input">
-        <div className="calc-title"><Clock3 aria-hidden /><h2 id="time-title">בנק הזמן</h2></div>
+        <h2 id="time-title">בנק הזמן</h2>
         <p>כמה שעות אפשר להחזיר לעסק בחודש?</p>
         <div className="number-fields">
           {timeFields.slice(0, 4).map(({ key }) => <div key={key}>{calc.field(key)}</div>)}
@@ -82,7 +90,17 @@ export function TimeCalculator() {
       <div className="calc-result time-result">
         <div className="calc-main">
           <div><span>שעות שמתפנות בחודש</span><strong><Amount value={hours} /></strong></div>
-          <div className="clock-art" aria-hidden="true"><div style={{ "--slice": savedPercent + "%" } as React.CSSProperties} /></div>
+          <svg className="clock-art" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="100" r="93" className="dial-orbit" />
+            <circle cx="100" cy="100" r="82" className="dial-ticks" />
+            <circle cx="100" cy="100" r="69" className="dial-bed" />
+            <circle cx="100" cy="100" r="69" className="dial-arc" pathLength="100"
+              transform="rotate(-90 100 100)" strokeDasharray={savedPercent + " 100"} />
+            <g className="dial-hands" style={{ "--angle": (savedPercent * 3.6) + "deg" } as React.CSSProperties}>
+              <path d="M100 105V52" /><circle cx="100" cy="100" r="5" />
+            </g>
+            <path d="M19 25v16m-8-8h16M175 155v22m-11-11h22" className="dial-sparks" />
+          </svg>
         </div>
         <div className="comparison">
           <div><span>לפני</span><div><i style={{ width: result.monthlyHours > 0 ? "100%" : "0%" }} /></div><bdi>{number.format(result.monthlyHours)} שע׳</bdi></div>
@@ -114,9 +132,9 @@ export function RevenueCalculator() {
   const annual = shekels.format(result.yearly);
   const filled = Math.round(calc.values.recovery / 10);
   return (
-    <section id="revenue" className="calculator" aria-labelledby="revenue-title">
+    <section id="revenue" className="calculator calculator-revenue" aria-labelledby="revenue-title">
       <div className="calc-input">
-        <div className="calc-title"><Coins aria-hidden /><h2 id="revenue-title">כסף בין הכיסאות</h2></div>
+        <h2 id="revenue-title">כסף בין הכיסאות</h2>
         <p>מה יכול לקרות כשיותר פניות מקבלות מענה?</p>
         <div className="number-fields">
           {revenueFields.map(({ key }) => <div key={key}>{calc.field(key)}</div>)}
@@ -126,7 +144,13 @@ export function RevenueCalculator() {
       <div className="calc-result revenue-result">
         <div className="calc-main"><div><span>פוטנציאל הכנסה חודשית נוספת</span><strong><Amount value={monthly} /></strong></div></div>
         <div className="coin-stream" aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => <span key={i} data-filled={result.missed > 0 && i < filled} />)}
+          <svg viewBox="0 0 470 126" preserveAspectRatio="none" fill="none">
+            <path d="M1 105C73 111 112 20 194 34C276 48 296 98 367 71C410 55 430 17 469 21" />
+            <path d="M1 118C85 123 129 38 202 47C276 59 298 111 369 82C414 64 438 30 469 32" />
+          </svg>
+          <div>{Array.from({ length: 10 }, (_, i) => <span key={i}
+            style={{ "--rise": [-5, -14, -23, -15, -2, 8, 7, -5, -18, -25][i] + "px" } as React.CSSProperties}
+            data-filled={result.missed > 0 && i < filled} />)}</div>
         </div>
         <dl className="result-list">
           <div><dt>פניות חודשיות שלא מטופלות</dt><dd>{number.format(result.missed)}</dd></div>

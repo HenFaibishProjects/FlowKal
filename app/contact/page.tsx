@@ -16,7 +16,7 @@ export default function Contact() {
         <h1>בואו נעשה לכם קל.</h1>
         <p>איזה תהליך הייתם רוצים לפשט בעסק? ספרו לנו מה קורה היום ואיפה הייתם רוצים להקל על הצוות.</p>
         {whatsapp && <a className="text-link" href={whatsapp}><MessageCircle size={20} aria-hidden /> נדבר בוואטסאפ</a>}
-        <Image className="contact-ribbon" src="/brand/ribbon.svg" width={760} height={530} alt="" />
+        <Image className="contact-ribbon" src="/brand/studio-ribbon.svg" width={740} height={650} alt="" />
       </div>
       <ContactForm connected={Boolean(contactConfig())} />
     </section>

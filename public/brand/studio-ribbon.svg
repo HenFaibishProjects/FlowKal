@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 650" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="150" y1="60" x2="616" y2="608" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8e1d5"/><stop offset=".55" stop-color="#ede1d8"/><stop offset="1" stop-color="#dad2dd"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff7e7" stop-opacity=".9"/><stop offset="1" stop-color="#fff7e7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="102" y1="428" x2="667" y2="194" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#248679"/><stop offset=".15" stop-color="#71c7b2"/><stop offset=".27" stop-color="#c0e1c7"/>
+      <stop offset=".42" stop-color="#429e95"/><stop offset=".58" stop-color="#6577ab"/>
+      <stop offset=".75" stop-color="#7065a3"/><stop offset=".92" stop-color="#ba9bc8"/><stop offset="1" stop-color="#dec7dd"/>
+    </linearGradient>
+    <linearGradient id="back" x1="123" y1="353" x2="541" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5fab9d"/><stop offset=".29" stop-color="#1b6a68"/><stop offset=".67" stop-color="#494c82"/><stop offset="1" stop-color="#9a79aa"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="326" y1="195" x2="470" y2="487" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff5e9" stop-opacity=".57"/><stop offset=".35" stop-color="#e9e2ff" stop-opacity=".04"/>
+      <stop offset=".73" stop-color="#2b2166" stop-opacity=".36"/><stop offset="1" stop-color="#f0f6da" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="116" y1="428" x2="685" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c0e4d1" stop-opacity=".08"/><stop offset=".21" stop-color="#f2f3d7"/><stop offset=".6" stop-color="#f0e9fa" stop-opacity=".48"/><stop offset=".92" stop-color="#ffeadf"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="740" height="650" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="15"/></filter>
+    <pattern id="linen" width="6" height="9" patternUnits="userSpaceOnUse"><path d="M1 1h1m3 4h1M2 8h1" stroke="#665a63" stroke-opacity=".12" stroke-width=".55"/></pattern>
+    <clipPath id="frame"><path d="M89 66H542C608 66 661 120 661 185V571H210C143 571 89 517 89 450Z"/></clipPath>
+  </defs>
+  <path d="M89 66H542C608 66 661 120 661 185V571H210C143 571 89 517 89 450Z" fill="url(#paper)"/>
+  <g clip-path="url(#frame)">
+    <ellipse cx="340" cy="190" rx="324" ry="300" fill="url(#light)"/>
+    <path d="M77 59h592v519H77Z" fill="url(#linen)"/>
+    <g stroke="#8a7981" stroke-opacity=".33" stroke-width=".8">
+      <ellipse cx="372" cy="321" rx="248" ry="196" transform="rotate(-17 372 321)"/>
+      <ellipse cx="372" cy="321" rx="214" ry="161" transform="rotate(-17 372 321)"/>
+      <ellipse cx="372" cy="321" rx="179" ry="127" transform="rotate(-17 372 321)"/>
+      <path d="M120 404C236 183 452 124 637 248M148 451C340 528 500 475 640 292"/>
+    </g>
+  </g>
+  <path d="M61 492C190 335 271 486 382 430C490 377 524 165 685 179" stroke="#64556f" stroke-width="35" opacity=".29" filter="url(#shadow)"/>
+  <path d="M56 468C141 315 208 257 281 279C351 300 386 371 471 334C444 406 381 436 319 419C237 397 179 356 56 468Z" fill="url(#back)"/>
+  <path d="M56 468C147 336 223 341 304 392C387 444 439 362 485 266C528 175 611 114 699 188C610 159 579 235 539 323C492 428 413 494 322 452C242 415 190 337 56 468Z" fill="url(#ribbon)"/>
+  <path d="M56 468C147 336 223 341 304 392C387 444 439 362 485 266C528 175 611 114 699 188C610 159 579 235 539 323C492 428 413 494 322 452C242 415 190 337 56 468Z" fill="url(#fold)"/>
+  <path d="M56 468C147 336 223 341 304 392C387 444 439 362 485 266C528 175 611 114 699 188M56 468C141 315 208 257 281 279C351 300 386 371 471 334" stroke="url(#edge)" stroke-width="1.3"/>
+  <path d="M174 427C279 415 323 514 440 461C529 420 560 290 596 241M112 455C248 348 302 513 442 482C553 457 572 309 642 258" stroke="#827092" stroke-opacity=".37" stroke-width=".85"/>
+  <g fill="#817491"><circle cx="166" cy="178" r="3"/><circle cx="590" cy="483" r="2.5"/><circle cx="526" cy="133" r="2"/></g>
+  <g stroke="#727061" stroke-width="1">
+    <path d="M187 203v23m-11-11h22M610 456v18m-9-9h18M484 512v29m-14-15h28"/>
+    <circle cx="484" cy="526" r="7"/>
+  </g>
+</svg>

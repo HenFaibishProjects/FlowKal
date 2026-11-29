@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/heebo";
+import "@fontsource-variable/assistant";
+import "@fontsource-variable/rubik";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import "./studio.css";
+import "./playground.css";
 import { ContactDraft } from "../components/contact-draft";
 import { Footer, Header } from "../components/layout";
 import { indexable, siteOrigin } from "../lib/config";
