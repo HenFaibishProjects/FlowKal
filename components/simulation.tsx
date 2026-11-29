@@ -3,7 +3,7 @@
 import { useEffect, useReducer, useRef } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Check, Database, Camera, Globe, Mail, MessageCircle,
+  ArrowLeft, Check, Layers2, Camera, Globe, Mail, MessageCircle,
   Pause, Play, RotateCcw, Send, SkipForward, Sparkles,
 } from "lucide-react";
 import { duration, initial, simulate, snapshot, visibleLeads } from "../lib/simulation";
@@ -54,15 +54,21 @@ export function Simulation() {
           </div>
           <div className="sim-route" aria-hidden="true">
             <svg viewBox="0 0 180 66" fill="none">
-              <defs><linearGradient id="sim-ribbon"><stop stopColor="#67f1f2" /><stop offset=".55" stopColor="#668aff" /><stop offset="1" stopColor="#b48cf5" /></linearGradient></defs>
+              <defs><linearGradient id="sim-ribbon"><stop stopColor="#a4e0bb" /><stop offset=".55" stopColor="#8bbfb8" /><stop offset="1" stopColor="#b8a6e2" /></linearGradient></defs>
               <path d="M177 6C119 6 119 39 75 36S35 31 3 33" />
               <path d="M177 23C139 23 119 39 75 36S35 31 3 33" />
               <path d="M177 43C139 43 119 39 75 36S35 31 3 33" />
               <path d="M177 60C119 60 119 39 75 36S35 31 3 33" />
+              {automatic && latest.handled > 0 && (
+                <g key={latest.handled}>
+                  <path className="route-signal" pathLength="100" d="M177 43C139 43 119 39 75 36S35 31 3 33" />
+                  <circle className="route-node" cx="3" cy="33" r="2.5" />
+                </g>
+              )}
             </svg>
           </div>
           <div className="sim-output">
-            <Database size={23} aria-hidden />
+            <Layers2 size={25} strokeWidth={1.4} aria-hidden />
             <div><strong>מערכת לקוחות</strong><small>{automatic ? "קליטה, אישור קבלה, ניתוב ותזכורת" : "כל פנייה צריכה להגיע לכאן"}</small></div>
           </div>
         </div>

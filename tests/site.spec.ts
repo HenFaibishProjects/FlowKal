@@ -62,7 +62,9 @@ test("live time and revenue results, optional ROI and explicit contact handoff",
   const time = page.locator("#time");
   const revenue = page.locator("#revenue");
   await expect(time.locator(".calc-main strong")).toHaveText("45.1");
-  await time.getByLabel("שיעור הזמן שאפשר לפנות (%)").fill("100");
+  const timeSlider = time.getByRole("slider", { name: "מחוון: שיעור הזמן שאפשר לפנות (%)" });
+  await timeSlider.press("End");
+  await expect(time.getByRole("spinbutton", { name: "שיעור הזמן שאפשר לפנות (%)" })).toHaveValue("100");
   await expect(time.locator(".calc-main strong")).toHaveText("69.3");
   await time.getByRole("button", { name: "חישוב עם עלויות והשקעה" }).click();
   await time.getByLabel("עלות חודשית (₪)").fill("100000");
@@ -70,7 +72,10 @@ test("live time and revenue results, optional ROI and explicit contact handoff",
   await time.getByRole("button", { name: "איפוס לערכי ההמחשה" }).click();
   await expect(time.locator(".calc-main strong")).toHaveText("45.1");
   await expect(revenue.locator(".calc-main strong")).toContainText("2,400");
-  await revenue.getByLabel("שיעור הפניות שאפשר להחזיר לטיפול (%)").fill("100");
+  const recoverySlider = revenue.getByRole("slider", { name: "מחוון: שיעור הפניות שאפשר להחזיר לטיפול (%)" });
+  await revenue.getByRole("spinbutton", { name: "שיעור הפניות שאפשר להחזיר לטיפול (%)" }).fill("40");
+  await expect(recoverySlider).toHaveValue("40");
+  await recoverySlider.press("End");
   await expect(revenue.locator(".calc-main strong")).toContainText("4,000");
   await revenue.getByRole("button", { name: "הוספת הסיכום לטופס" }).click();
   await expect(page.getByText(/פוטנציאל הכנסה משוער של.*4,000/)).toBeVisible();
