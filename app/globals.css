@@ -97,3 +97,8 @@ body:has(.whatsapp) { padding-block-end: 4.25rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+@media (max-width: 22rem) {
+  .header-inner nav { column-gap: .24rem; }
+  .header-inner nav a { font-size: .83rem; }
+}
