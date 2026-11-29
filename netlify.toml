@@ -4,6 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  NETLIFY_NEXT_PLUGIN_SKIP = "false"
 
 [context.deploy-preview.environment]
   FLOWKAL_INDEXABLE = "false"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
