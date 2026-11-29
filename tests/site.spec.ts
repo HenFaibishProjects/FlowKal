@@ -38,7 +38,7 @@ test("manual handling, pause, comparison, reset, and reduced motion", async ({ p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  expect(await page.locator(".hero-art img").evaluate((image) => getComputedStyle(image).animationName)).toBe("none");
+  expect(await page.locator(".entrance-art > img").evaluate((image) => getComputedStyle(image).animationName)).toBe("none");
   await page.getByRole("link", { name: "גלו מה אפשרי" }).click();
   await page.getByRole("button", { name: "התחלת סימולציה" }).press("Enter");
   const firstLead = page.getByRole("button", { name: /אפשר לקבל הצעת מחיר/ });
