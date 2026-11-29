@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowDownLeft, ArrowLeft, ArrowUpLeft } from "lucide-react";
+import { DigitalEmployee } from "../components/digital-employee";
+import { SignatureEntrance } from "../components/signature-entrance";
 import { Closing } from "../components/layout";
 import { Simulation } from "../components/simulation";
 import { industries, services } from "../content/site";
@@ -38,7 +40,9 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <Image src="/brand/studio-ribbon.svg" alt="" width={740} height={650} preload />
+            <SignatureEntrance>
+              <Image src="/brand/studio-ribbon.svg" alt="" width={740} height={650} preload />
+            </SignatureEntrance>
           </div>
         </div>
         <div className="shell hero-rule" aria-hidden="true"><span /></div>
@@ -77,6 +81,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <DigitalEmployee />
 
       <section className="section lab-section">
         <div className="shell">
