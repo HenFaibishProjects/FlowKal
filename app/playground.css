@@ -21,14 +21,16 @@
 .sim-route svg { width: 47px; transform: rotate(-90deg); overflow: visible; }
 .sim-route path { stroke: #928299; stroke-width: 1.5; stroke-linecap: round; }
 [data-automatic="true"] .sim-route path { stroke: url(#sim-ribbon); stroke-width: 2; animation: route-flow .95s ease-out both; }
-.route-pulse {
-  fill: #dbf7dc;
-  offset-path: path("M177 43C139 43 119 39 75 36S35 31 3 33");
-  offset-distance: 100%;
+[data-automatic="true"] .sim-route .route-signal {
+  stroke: #dbf7dc;
+  stroke-width: 3;
+  stroke-dasharray: 4 100;
+  stroke-dashoffset: -100;
   animation: lead-travel .68s cubic-bezier(.3, .4, .3, 1) both;
 }
+.route-node { fill: #dbf7dc; }
 @keyframes route-flow { from { stroke-dasharray: 30 180; stroke-dashoffset: -170; } to { stroke-dasharray: 210 0; stroke-dashoffset: 0; } }
-@keyframes lead-travel { from { offset-distance: 0%; opacity: .35; } to { offset-distance: 100%; opacity: 1; } }
+@keyframes lead-travel { from { stroke-dashoffset: 4; } to { stroke-dashoffset: -100; } }
 .sim-output { display: flex; align-items: center; gap: .65rem; background: #324440; border: 1px solid #657b70; border-radius: 1.2rem .35rem 1.2rem .35rem; padding: .72rem .79rem; }
 .sim-output svg { color: #c6e7d4; flex: none; }
 .sim-output strong, .sim-output small { display: block; }

@@ -60,7 +60,10 @@ export function Simulation() {
               <path d="M177 43C139 43 119 39 75 36S35 31 3 33" />
               <path d="M177 60C119 60 119 39 75 36S35 31 3 33" />
               {automatic && latest.handled > 0 && (
-                <circle key={latest.handled} className="route-pulse" cx="3" cy="33" r="3" />
+                <g key={latest.handled}>
+                  <path className="route-signal" pathLength="100" d="M177 43C139 43 119 39 75 36S35 31 3 33" />
+                  <circle className="route-node" cx="3" cy="33" r="2.5" />
+                </g>
               )}
             </svg>
           </div>
